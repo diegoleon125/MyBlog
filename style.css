@@ -1,0 +1,216 @@
+/*
+ * Estilo de la página
+ * Autor: Diego León
+ */
+
+ /* GLOBALS */
+* {
+    margin: 0;
+    font-family: 'JetBrains Mono';
+}
+:root{
+    --def-color: #418a69;
+    --sec-color: hsl(from var(--def-color) h s calc(l - 20));
+    --thr-color: hsl(from var(--def-color) h s calc(l + 20));
+    /*--text-color: #418a69;*/
+}
+::selection{
+    background-color: var(--thr-color);
+}
+body{
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    opacity: 1;
+    transition: opacity 0.7s ease-in-out;
+}
+body.fade-out{
+    opacity: 0;
+}
+header{
+    height: 10vh;
+    width: 100%;
+    position: fixed;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    align-items: center;
+    padding: 0 clamp(0,15vw,15vw);
+    font-size: 5vh;
+    font-weight:bold;
+    background-color: var(--def-color);
+    color: white;
+}
+#ttl{
+    white-space: nowrap;
+    font-size: clamp(2.5vh, 4vw, 5vh);
+    user-select: none;
+}
+
+footer{
+    height: 5vh;
+    background-color: var(--sec-color);
+}
+
+/* PAGE */
+main {
+    margin-top: 10vh;
+    flex: 1;
+}
+
+.btn {
+    background-color: var(--def-color);
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    color:white;
+    font-size: 100%;
+    border: none;
+    user-select: none;
+}
+.btn:hover{
+    transition: 0.2s;
+    background-color: var(--sec-color);
+    color: var(--def-color);
+}
+.btn:active{
+    background-color: var(--sec-color);
+    color: white;
+}
+
+#slider{
+    background-color: gray;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    overflow: hidden;
+}
+#slider-content{
+    width: 300%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+    display: flex;
+}
+.banner{
+    display: block;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+}
+
+/* CONTENT */
+#page{
+    margin: 10vw 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.content{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #ddd;
+    width: 80vw;
+    max-width: 120vh;
+    display: grid;
+}
+.img-container{
+    animation: float-rotation 10s ease-in-out infinite;
+}
+.img-box{
+    background-color: #e44c4c;
+    border: .7vw dashed var(--sec-color);
+    border-radius: 2vw;
+    height: calc(100% - 6.7vw);
+    margin: 3vw;
+    animation: floating 3.5s ease-in-out infinite;
+
+}
+.box-container{
+    container-type: size;
+    margin: 3vw;
+
+}
+.txt-box{
+    border-radius: 2vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    container-type: size;
+    width: 100%;
+    height: 100%;
+}
+.txt-box::after, .txt-box::before {
+    content: "";
+    background-color: var(--sec-color);
+}
+/* EXTRAS */
+.bg-ts{
+    transition: background-color 0.7s ease-in-out;
+}
+
+
+@keyframes floating {
+    0% {transform: translateY(1vw);}
+    50% {transform: translateY(-1vw);}
+    100% {transform: translateY(1vw);}
+}
+@keyframes float-rotation {
+    0% {transform: rotate(5deg);}
+    50% {transform: rotate(-5deg);}
+    100% {transform: rotate(5deg);}
+}
+
+
+@media (min-aspect-ratio: 3/4) { /*landscape*/
+    *{
+        font-size: clamp(0,2vw,2vh);
+    }
+    #about-me{
+        aspect-ratio: 2/3;
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+        grid-template-areas:
+        "b1 b1 b1 b2 b2"
+        "b1 b1 b1 b2 b2"
+        "b3 b3 b3 b3 b3"
+        "b4 b4 b5 b5 b5"
+        "b4 b4 b5 b5 b5";
+    }
+}
+@media (max-aspect-ratio: 3/4) { /*portrait*/
+    *{
+        font-size: 2vh;
+    }
+    #about-me{
+        aspect-ratio: 3/11;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+        grid-template-areas:
+        "b1" "b1" "b1"
+        "b2" "b2"
+        "b3"
+        "b4" "b4" "b4"
+        "b5" "b5";
+    }
+}
+
+@container (aspect-ratio > 1){
+    .txt-box{
+        flex-direction: row;
+    }
+    .txt-box::after, .txt-box::before {
+        width: 1vw;
+        height: 80%;
+        margin: 0 1vw;
+    }
+}
+@container (aspect-ratio < 1){
+    .txt-box{
+        flex-direction: column;
+    }
+    .txt-box::after, .txt-box::before {
+        height: 1vw;
+        width: 80%;
+        margin: 1vw 0;
+    }
+}
