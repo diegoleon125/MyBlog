@@ -21,11 +21,6 @@ body{
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
-    opacity: 1;
-    transition: opacity 0.7s ease-in-out;
-}
-body.fade-out{
-    opacity: 0;
 }
 header{
     height: 10vh;
@@ -42,10 +37,22 @@ header{
     background-color: var(--def-color);
     color: white;
 }
+#center{
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: hidden;
+    height: 100%;
+
+}
 #ttl{
+    margin: auto 0;
+    position: relative;
     white-space: nowrap;
-    font-size: clamp(2.5vh, 4vw, 5vh);
+    font-size: clamp(10px, 4vw, 5vh);
     user-select: none;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 footer{
@@ -106,7 +113,6 @@ main {
 }
 .content{
     width: 100%;
-    display: flex;
     justify-content: center;
     background-color: #ddd;
     width: 80vw;
@@ -115,6 +121,7 @@ main {
 }
 .img-container{
     animation: float-rotation 10s ease-in-out infinite;
+    aspect-ratio: 1;
 }
 .img-box{
     background-color: #e44c4c;
@@ -128,20 +135,34 @@ main {
 .box-container{
     container-type: size;
     margin: 3vw;
-
+    height: auto;
 }
 .txt-box{
     border-radius: 2vw;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    container-type: size;
+    container-type: inline-size;
+    min-height: min-content;
     width: 100%;
-    height: 100%;
+    flex-direction: column;
+}
+.txt-box p{
+    padding: 1vw 1vw;
 }
 .txt-box::after, .txt-box::before {
     content: "";
-    background-color: var(--sec-color);
+    height: 1vw;
+    width: 100%;
+    margin: 1vw 0;
+    background-image: linear-gradient(to right, var(--sec-color) 50%, transparent 0%);
+    background-size: 4vw;
+}
+.txt-box::before{
+    animation: ants-x 5s linear infinite;
+}
+.txt-box::after{
+    animation: ants-x 5s linear infinite reverse;
 }
 /* EXTRAS */
 .bg-ts{
@@ -159,12 +180,12 @@ main {
     50% {transform: rotate(-5deg);}
     100% {transform: rotate(5deg);}
 }
-
+@keyframes ants-x {
+    0%{background-position: 0% 0%;}
+    100%{background-position: 120% 0%;}
+}
 
 @media (min-aspect-ratio: 3/4) { /*landscape*/
-    *{
-        font-size: clamp(0,2vw,2vh);
-    }
     #about-me{
         aspect-ratio: 2/3;
         grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
@@ -178,39 +199,18 @@ main {
     }
 }
 @media (max-aspect-ratio: 3/4) { /*portrait*/
-    *{
-        font-size: 2vh;
-    }
+
     #about-me{
-        aspect-ratio: 3/11;
+        min-height: 110vh;
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
         grid-template-areas:
         "b1" "b1" "b1"
-        "b2" "b2"
+        "b2"
         "b3"
-        "b4" "b4" "b4"
-        "b5" "b5";
+        "b5" "b5" "b5"
+        "b4" ;
     }
-}
-
-@container (aspect-ratio > 1){
-    .txt-box{
-        flex-direction: row;
-    }
-    .txt-box::after, .txt-box::before {
-        width: 1vw;
-        height: 80%;
-        margin: 0 1vw;
-    }
-}
-@container (aspect-ratio < 1){
-    .txt-box{
-        flex-direction: column;
-    }
-    .txt-box::after, .txt-box::before {
-        height: 1vw;
-        width: 80%;
-        margin: 1vw 0;
+    .box-container{
+        container-type: inline-size;
     }
 }

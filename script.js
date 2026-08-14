@@ -13,7 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let age = now.getFullYear() - 2006;
     const month = now.getMonth() - 2;
     if (month < 0 || (month == 0 && now.getDate() < 12)) age--;
-    document.getElementById("age").innerHTML = age; 
+    document.getElementById("age").innerHTML = age;
+    document.getElementById("years").innerHTML = now.getFullYear() - 2019; 
 });
 
 function move(pos){

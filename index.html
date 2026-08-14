@@ -7,7 +7,7 @@
     <head>
         <title>Mi blog</title>
         <link rel="stylesheet" href="style.css">
-
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
@@ -15,7 +15,9 @@
     <body>
         <header>
             <button id="last" class="btn">&lt</button>
-            <p id="ttl">- - - El blog :y - - -</p>
+            <div id="center">
+                <p id="ttl">- - - El blog :y - - -</p>
+            </div>
             <button id="next" class="btn">&gt</button>
         </header>
         <main>
@@ -35,7 +37,9 @@
                     <div class="box-container" style="grid-area: b2;">
                         <div class="txt-box" >
                             <p>Hola! Soy <b>Diego León</b>, estudiante de Ingeniería de Sistemas.
-                                Tengo <b id="age">--</b> años y me enfoco en el area de diseño digital.</p>
+                                Tengo <b id="age">--</b> años y me enfoco en el area de diseño digital.
+                                
+                            </p>
                         </div>
                     </div>
                     <div class="box-container" style="grid-area: b3;">
@@ -43,12 +47,16 @@
                             <p>xd</p>
                         </div>
                     </div>
+                    <div class="img-container" style="grid-area: b5;">
+                        <div class="img-box"></div>
+                    </div>
                     <div class="box-container" style="grid-area: b4;">
                         <div class="txt-box">
-
+                            <p>Actualmente llevo <b id="years">-</b> años desarrollando mini proyectos
+                                de los cuales algunos he estado conservando en mi GitHub.
+                            </p>
                         </div>
                     </div>
-                    <div class="img-box" style="grid-area: b5;"></div>
                 </section>
                 <section id="my-proyects" class="content">
 
